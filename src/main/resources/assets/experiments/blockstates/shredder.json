@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "experiments:block/shredder"
+    },
+    "facing=south": {
+      "model": "experiments:block/shredder",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "experiments:block/shredder",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "experiments:block/shredder",
+      "y": 270
+    }
+  }
+}

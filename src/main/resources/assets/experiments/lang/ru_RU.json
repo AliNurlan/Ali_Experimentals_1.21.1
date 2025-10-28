@@ -1,0 +1,10 @@
+{
+  "item.experiments.tin_pickaxe": "Оловянная Кирка",
+  "block.experiments.crasher": "Крушитель",
+  "block.experiments.shredder": "Шредер",
+
+  "creativetab.experiments.tin_tools": "Оловянные инструменты и броня",
+  "creativetab.experiments.ali_blocks": "Экспериментальные блоки",
+
+  "tooltip.experiments.shredder.tooltip": "Этот блок возвращает часть русурсов виде §пыли§r"
+}
