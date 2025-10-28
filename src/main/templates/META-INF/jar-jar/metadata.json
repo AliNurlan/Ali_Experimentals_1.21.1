@@ -1,0 +1,10 @@
+dependencies {
+  // Compiles against and includes the supported version of examplelib
+  //   from 2.0 (inclusive)
+  jarJar(implementation(group: 'com.example', name: 'examplelib')) {
+  version {
+  // Version used in your workspace and bundled in mod jar
+  prefer '2.0'
+}
+}
+}
