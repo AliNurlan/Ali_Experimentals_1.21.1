@@ -19,10 +19,10 @@ group = mod_group_id
 
 repositories {
     // Add here additional repositories if required by some of the dependencies below.
-//    maven {
-//        name = "ModMaven"
-//        url = "https://modmaven.dev/"
-//    }
+    maven {
+        name = "ModMaven"
+        url = "https://modmaven.dev/"
+    }
     maven {
         name = "NeoForged"
         url = "https://maven.neoforged.net/releases"

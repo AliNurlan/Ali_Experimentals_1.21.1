@@ -8,6 +8,8 @@ import net.alinurlanuly.experiments.item.ModCreativeTabs;
 import net.alinurlanuly.experiments.item.ModTools;
 
 import net.alinurlanuly.experiments.screen.ModMenuTypes;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import org.slf4j.Logger;
 
@@ -89,10 +91,18 @@ public class AliExperimentsMod {
         LOGGER.info("HELLO from server starting");
     }
 
-    @SubscribeEvent
-    public void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerBlockEntityRenderer(ModBlockEntities.SHREDDER_BE.get(), ShredderBlockRenderer::new);
+    @EventBusSubscriber(modid = AliExperimentsMod.MOD_ID, value = Dist.CLIENT)
+    public final class ClientModEvents {
+        @SubscribeEvent
+        public static void registerRenderers(EntityRenderersEvent. RegisterRenderers event) {
+            event.registerBlockEntityRenderer(ModBlockEntities.SHREDDER_BE.get(), ShredderBlockRenderer::new);
+        }
     }
+
+//        @SubscribeEvent
+//        public static void registerRenderers(final EntityRenderersEvent.RegisterRenderers event) {
+//            ExampleModClient.registerRenderers(event::registerEntityRenderer, event::registerBlockEntityRenderer);
+//        }
 
 
 }

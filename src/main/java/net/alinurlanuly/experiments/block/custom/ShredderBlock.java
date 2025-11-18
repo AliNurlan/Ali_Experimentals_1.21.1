@@ -7,7 +7,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -47,7 +49,7 @@ import java.util.List;
 
 public class ShredderBlock extends BaseEntityBlock implements EntityBlock {
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
-    public static final VoxelShape SHAPE = Block.box(2, 0, 2, 14, 13, 14);
+    public static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 13, 16);
     public static final MapCodec<ShredderBlock> CODEC = simpleCodec(ShredderBlock::new);
 
     public ShredderBlock(Properties properties) {
@@ -109,6 +111,25 @@ public class ShredderBlock extends BaseEntityBlock implements EntityBlock {
     }
 
     @Override
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+                                              Player player, InteractionHand hand, BlockHitResult hitResult) {
+        if(level.getBlockEntity(pos) instanceof ShredderBlockEntity shredderBlockEntity) {
+            if(shredderBlockEntity.inventory.getStackInSlot(0).isEmpty() && !stack.isEmpty()) {
+                shredderBlockEntity.inventory.insertItem(0, stack.copy(), false);
+                stack.shrink(1);
+                level.playSound(player, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 1f, 2f);
+            } else if(stack.isEmpty()) {
+                ItemStack stackOnPedestal = shredderBlockEntity.inventory.extractItem(0, 1, false);
+                player.setItemInHand(InteractionHand.MAIN_HAND, stackOnPedestal);
+                shredderBlockEntity.clearContents();
+                level.playSound(player, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 1f, 1f);
+            }
+        }
+
+        return ItemInteractionResult.SUCCESS;
+    }
+
+    @Override
     protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
 
 
@@ -117,20 +138,7 @@ public class ShredderBlock extends BaseEntityBlock implements EntityBlock {
 
     @Override
     public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
-        if(entity instanceof ItemEntity itemEntity) {
-            if(isValidItem(itemEntity.getItem())) {
-                itemEntity.setItem(new ItemStack(Items.DIAMOND, itemEntity.getItem().getCount()));
-            }
-
-            if(itemEntity.getItem().getItem() == Items.DANDELION) {
-                itemEntity.setItem(new ItemStack(Items.WITHER_ROSE, itemEntity.getItem().getCount()));
-            }
-        }
-
-        if(entity instanceof Player player){
-//            player.hurt( )
-        player.attack(player);
-        }
+        entity.hurt(level.damageSources().hotFloor(), 3.0F);
 
         super.stepOn(level, pos, state, entity);
     }

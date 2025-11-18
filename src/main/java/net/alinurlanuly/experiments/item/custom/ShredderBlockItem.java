@@ -48,15 +48,15 @@ public class ShredderBlockItem extends BlockItem implements GeoItem {
         consumer.accept(new GeoRenderProvider() {
             private GeoItemRenderer<ShredderBlockItem> renderer = null;
 
-            @Override
-            @Nullable
-            public BlockEntityWithoutLevelRenderer getGeoItemRenderer() {
-                if (this.renderer == null)
-                    this.renderer = new GeoItemRenderer<>(new DefaultedBlockGeoModel<>(ResourceLocation.fromNamespaceAndPath(AliExperimentsMod.MOD_ID, "gecko_habitat")));
-                // Defer creation of our renderer then cache it so that it doesn't get instantiated too early
-
-                return this.renderer;
-            }
+//            @Override
+//            @Nullable
+//            public BlockEntityWithoutLevelRenderer getGeoItemRenderer() {
+//                if (this.renderer == null)
+//                    this.renderer = new GeoItemRenderer<>(new DefaultedBlockGeoModel<>(ResourceLocation.fromNamespaceAndPath(AliExperimentsMod.MOD_ID, "shredder")));
+//                // Defer creation of our renderer then cache it so that it doesn't get instantiated too early
+//
+//                return this.renderer;
+//            }
         });
     }
 

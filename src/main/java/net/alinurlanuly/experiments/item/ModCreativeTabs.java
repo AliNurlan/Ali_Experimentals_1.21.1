@@ -32,7 +32,7 @@ public class ModCreativeTabs {
                     .title(Component.translatable("creativetab.experiments.ali_blocks"))
                     .displayItems((itemDisplayParameters, output) -> {
                         output.accept(new ItemStack(ModBlocks.CRASHER.get()));
-                        output.accept(new ItemStack(ModBlocks.SHREDDER.get()));
+                        output.accept(new ItemStack(ModItems.SHREDDER_ITEM.get()));
                     }).build());
 
 

@@ -43,19 +43,12 @@ public class ShredderBlockEntity extends BlockEntity implements GeoBlockEntity {
             }
         }
     };
-    private float rotation;
 
     public ShredderBlockEntity(BlockPos pos, BlockState blockState) {
         super(ModBlockEntities.SHREDDER_BE.get(), pos, blockState);
     }
 
-//    public float getRenderingRotation() {
-//        rotation += 0.5f;
-//        if(rotation >= 360) {
-//            rotation = 0;
-//        }
-//        return rotation;
-//    }
+
 
     public void clearContents() {
         inventory.setStackInSlot(0, ItemStack.EMPTY);
@@ -94,16 +87,16 @@ public class ShredderBlockEntity extends BlockEntity implements GeoBlockEntity {
 //    }
 //
 //
-//    @Nullable
-//    @Override
-//    public Packet<ClientGamePacketListener> getUpdatePacket() {
-//        return ClientboundBlockEntityDataPacket.create(this);
-//    }
-//
-//    @Override
-//    public CompoundTag getUpdateTag(HolderLookup.Provider pRegistries) {
-//        return saveWithoutMetadata(pRegistries);
-//    }
+    @Nullable
+    @Override
+    public Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider pRegistries) {
+        return saveWithoutMetadata(pRegistries);
+    }
 
 
 
